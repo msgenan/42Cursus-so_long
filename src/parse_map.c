@@ -28,7 +28,7 @@ void	map_parser(t_content *x)
 	x->random = -1;
 	textures_to_variable(x);
 	parse_img(x);
-	mlx_key_hook(x->a->window, key_press, x);
+	mlx_key_hook(x->a->window, (int (*)(int, void *))key_press, x);
 	mlx_hook(x->a->window, 17, 0, ft_cleaner, x);
 	mlx_loop(x->a->mlx);
 }
